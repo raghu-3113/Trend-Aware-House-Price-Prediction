@@ -1,0 +1,10 @@
+pandas
+numpy
+scikit-learn
+streamlit
+joblib
+shap
+matplotlib
+folium
+streamlit-folium
+geopy
