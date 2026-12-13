@@ -1,0 +1,44 @@
+name: Check the live dashboard
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - .github/workflows/live.yml
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install playwright==1.56.0
+      - name: Verify the public app in a fresh Chrome session
+        shell: python
+        run: |
+          from playwright.sync_api import sync_playwright
+
+          with sync_playwright() as runner:
+              browser = runner.chromium.launch(channel="chrome")
+              page = browser.new_page()
+              page.set_default_timeout(30000)
+              page.goto("https://trendhaus.streamlit.app/", wait_until="domcontentloaded")
+              for _ in range(45):
+                  app = next((f for f in page.frames if f.get_by_text("Paris apartment sales", exact=True).count()), None)
+                  if app:
+                      break
+                  page.wait_for_timeout(2000)
+              if not app:
+                  raise AssertionError("Paris sales did not load by default")
+              app.get_by_text("District vs Paris", exact=True).wait_for()
+              print("Paris market loaded by default")
+              app.get_by_text("India demo", exact=True).click()
+              app.get_by_text("Export CSV", exact=True).wait_for()
+              app.get_by_text("Paris sales", exact=True).click()
+              app.get_by_text("District vs Paris", exact=True).wait_for()
+              print("India demo and return to Paris verified")
+              browser.close()
