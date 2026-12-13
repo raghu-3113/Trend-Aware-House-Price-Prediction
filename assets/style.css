@@ -1,0 +1,45 @@
+.stMainBlockContainer {max-width: 1190px; padding-top: 3.8rem; padding-bottom: 2.2rem}
+[data-testid="stSidebarUserContent"] {padding-top: 1rem}
+[data-testid="stSidebar"] {border-right: 1px solid #dde5e0}
+[data-testid="stSidebar"] [data-testid="stVerticalBlock"] {gap: .72rem}
+[data-testid="stSidebar"] [data-testid="stHorizontalBlock"] {gap: .6rem}
+[data-testid="stSidebar"] [data-testid="stNumberInput"] button {width: 1.85rem}
+.brand,.strip,.mini {display:flex;align-items:center;gap:.65rem}
+.brand {font-size: 1.55rem; font-weight:750;letter-spacing:-1px; color:#11483f; margin-bottom:.75rem}
+.kicker {font-size:.71rem; letter-spacing:1.7px; text-transform:uppercase; font-weight:700;color:#4a6b62;margin-top:.55rem}
+h1.title {letter-spacing:-.045em;font-size:2.1rem;line-height:1.2;padding:0}
+h3 {letter-spacing:-.025em; font-size:1.27rem;padding:.15rem 0 0}
+.hero {background:#10483f; position:relative; isolation:isolate; overflow:hidden; border-radius:18px; color:white; padding:1.65rem 2rem}
+.hero img {position:absolute;height:100%;right:0;bottom:0;z-index:-1;max-width:54%;object-fit:contain;object-position:bottom right}
+.hero .kicker {color:#bde4d6;margin:0}
+.hero strong {display:block;font-size:clamp(2rem,4.6vw,3.45rem); letter-spacing:-.045em; line-height:1.3; margin:.28rem 0}
+.hero .strip {font-size:.91rem; color:#edf6ec; flex-wrap:wrap}
+.hero small {display:inline-block;margin-top:1.1rem;font-size:.82rem;color:#cfe5dc}
+.pill {background:#d6f3dd;color:#164838;font-weight:650;border-radius:20px;padding:3px 10px}
+.tiles {display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+
+.tile {background:#fff;border:1px solid #dce4df;border-radius:14px; padding:1rem 1.3rem}
+.mini {color:#526b64;font-size:.88rem;font-weight:500}
+.mini img {width:19px;height:19px}
+.tile b {display:block; font-size:1.55rem;letter-spacing:-.04em;margin-top:5px;line-height:1.25;color:#173c36}
+[data-testid="stVerticalBlock"][class*="st-key-panel"] {background:white;border-radius:15px;padding:1.25rem;border:1px solid #dce4df;gap:.55rem}
+@media (max-width:950px) {
+  .tiles {gap:.45rem}
+  .tile {padding:.8rem}
+  .tile b {font-size:1.15rem}
+  .mini {font-size:.78rem}
+  .mini img {display:none}
+  .hero {padding:1.35rem}
+  .hero img {max-width:40%}
+}
+@media (max-width:650px) {
+  .stMainBlockContainer {padding:4.3rem 1rem 2rem}
+  h1.title {font-size:1.6rem}
+  .tiles {grid-template-columns:1fr;gap:.4rem}
+  .tile {display:flex;justify-content:space-between;align-items:center;padding:.6rem .9rem}
+  .tile b {margin:0}
+  .mini img {display:block}
+  .hero {padding:1.3rem 1.2rem 4.8rem}
+  .hero img {max-width:47%}
+  .hero small {margin-top:.5rem}
+}

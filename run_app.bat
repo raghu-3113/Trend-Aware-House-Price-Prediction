@@ -1,6 +1,9 @@
 @echo off
-echo Starting Real Estate AI Application...
-timeout /t 2 >nul
-start http://localhost:8501
-python -m streamlit run app.py
-pause
+setlocal
+cd /d "%~dp0"
+if exist ".venv\Scripts\python.exe" (
+    ".venv\Scripts\python.exe" -m streamlit run app.py
+) else (
+    python -m streamlit run app.py
+)
+if errorlevel 1 pause

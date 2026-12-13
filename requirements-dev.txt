@@ -1,0 +1,7 @@
+-r requirements.txt
+matplotlib==3.11.2
+pytest==9.2.0
+ruff==0.17.7
+scikit-learn==1.8.0
+scipy==1.18.1
+shap==0.54.1

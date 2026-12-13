@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 490 230" fill="none">
+  <defs>
+    <pattern id="slats" width="5" height="6" patternUnits="userSpaceOnUse">
+      <rect width="5" height="6" fill="#c18050"/><path d="M1 0v6" stroke="#88553c" stroke-width="1.2"/>
+    </pattern>
+    <pattern id="panels" width="29" height="80" patternUnits="userSpaceOnUse">
+      <rect width="29" height="80" fill="#527e77"/><path d="M0 0v80" stroke="#173c38" stroke-width="5"/>
+    </pattern>
+    <g id="tree">
+      <path d="M0 0C-29-18-13-95 0-114C13-99 28-14 0 0" fill="#669889"/>
+      <path d="M0 19V-86M0-16l12-23M0-31l-11-25M0-47l9-18" stroke="#17423f" stroke-width="2"/>
+    </g>
+  </defs>
+  <circle cx="337" cy="102" r="86" fill="#efb96c"/>
+  <path d="M0 190Q80 107 171 143T325 120T490 62V230H0" fill="#235b54"/>
+  <path d="M0 207L146 162L258 191Q420 106 490 133V230H0" fill="#327469"/>
+  <path d="M87 67q9-3 16 4 4-9 15-10m-3-17q6-2 10 3 4-6 11-7M415 31q8 0 13 6 7-8 14-7" stroke="#bbdaca" stroke-width="2"/>
+  <use href="#tree" transform="translate(411 194) scale(1.22)"/>
+  <use href="#tree" transform="translate(440 193) scale(.79)"/>
+  <use href="#tree" transform="translate(77 201) scale(.9)"/>
+  <path fill="#0d3432" d="M68 205h354v10H68z"/>
+  <path fill="#c9d8c9" d="M98 130l102-32 196 17v90H98z"/>
+  <path fill="#faf3df" d="M99 130l120-20v95H99z"/>
+  <path fill="#fbf3df" d="M161 69l105-25 119 24v70H161z"/>
+  <path fill="#c0ccbc" d="M266 44l119 24v70H266z"/>
+  <path fill="url(#slats)" d="M276 60l58 10v61h-58z"/>
+  <path fill="#143c39" d="M343 74l32 6v52h-32zM173 79l84-17v65l-84 6z"/>
+  <path fill="url(#panels)" d="M177 83l75-15v55l-75 6z"/>
+  <path fill="#193c37" d="M147 69l119-29 132 26v6L266 49 147 76z"/>
+  <path fill="#fbf3df" d="M147 64l119-30 132 27v7L266 42 147 71z"/>
+  <path d="M144 131v-25l122-15 71 8v32M266 91v37m-71-28v29m104-34v38" stroke="#e5e9d7" stroke-width="2"/>
+  <path fill="#133731" d="M82 139l185-20 142 11v10l-142-7-185 16z"/>
+  <path fill="#f4eddb" d="M82 128l185-17 142 12v11l-142-10-185 16z"/>
+  <path fill="#bdcab8" d="M267 111l142 12v11l-142-10z"/>
+  <path fill="url(#panels)" d="M112 153l90-7v59h-90z"/>
+  <path fill="url(#slats)" d="M214 145l52-5v65h-52z"/>
+  <path fill="#123c39" d="M228 151l24-2v56h-24zM278 143l105 4v58H278z"/>
+  <path fill="#325951" d="M282 147l98 4v54h-98z"/>
+  <path stroke="#173c37" stroke-width="2" d="M282 160l98 3m-98 8l98 2m-98 9l98 1m-98 10h98"/>
+  <path stroke="#f4d599" stroke-width="2" d="M247 172v15"/>
+  <path fill="#f1ead7" d="M207 203h58v5h6v5h7v5h-85v-5h7v-5h7z"/>
+  <path fill="#163f39" d="M0 216q9-23 42-15 19-31 45-8 19-10 34 6 11-15 26-6 31-15 45 22h89l209-10v25H0z"/>
+  <path fill="#83ad8e" d="M39 216q20-31 45-15 22-20 33 1 42-11 50 14zm330-3q8-22 31-15 8-29 32-5 27-22 58-9v29z"/>
+  <path d="M41 222h364m16 0h36" stroke="#689886"/>
+</svg>
