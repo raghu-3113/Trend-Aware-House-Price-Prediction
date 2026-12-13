@@ -1,5 +1,7 @@
 # Trend-Aware House Price Prediction
 
+**[Open the live TrendHaus app on Streamlit](https://trendhaus.streamlit.app/)**
+
 **TrendHaus** is a Streamlit house price explorer with two independent dashboards. Use the sidebar to switch between **Paris sales** (real transactions, EUR and m²) and **India demo** (an educational model, INR and sq ft). Each uses its own data, units and estimator.
 
 ![Paris market dashboard with a district comparison and a calibrated range](docs/images/paris.png)
@@ -30,10 +32,10 @@ Source: [DGFiP / data.gouv.fr, Geo-DVF](https://www.data.gouv.fr/datasets/demand
 
 ## Run locally
 
-Use Python 3.12. The command below selects the improvement branch. Once it has been merged, omit `--branch improve/valuation-workbench` to use the default branch.
+Use Python 3.12 and clone the default branch (`main`).
 
 ```bash
-git clone --branch improve/valuation-workbench https://github.com/raghu-3113/Trend-Aware-House-Price-Prediction.git
+git clone https://github.com/raghu-3113/Trend-Aware-House-Price-Prediction.git
 cd Trend-Aware-House-Price-Prediction
 python -m venv .venv
 source .venv/bin/activate
@@ -136,7 +138,7 @@ Tests cover independent refitting, inference, input limits, schema drift, explan
 
 ## Deployment and privacy
 
-For Streamlit Community Cloud, select this repository, the branch containing this revision and `app.py` at the root. Choose Python 3.12 in advanced settings. Keep the root requirements file, CSV, both JSON files, Python modules, assets and Streamlit configuration together. No secrets are needed. Check the default estimate, CSV download and optional map in the deployed app.
+For Streamlit Community Cloud, select this repository, the `main` branch and `app.py` at the root. Choose Python 3.12 in advanced settings. Keep the root requirements file, CSV, both JSON files, Python modules, assets and Streamlit configuration together. No secrets are needed. Check the default estimate, CSV download and optional map in the deployed app.
 
 For a self-hosted service, install the runtime dependencies and start `python -m streamlit run app.py --server.address 0.0.0.0 --server.port 8501 --server.headless true`. Use `/_stcore/health` for readiness. Configure TLS and access controls at the hosting layer.
 
