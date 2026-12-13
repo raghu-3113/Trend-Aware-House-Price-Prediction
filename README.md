@@ -30,6 +30,10 @@ Source: [DGFiP / data.gouv.fr, Geo-DVF](https://www.data.gouv.fr/datasets/demand
 >
 > The original INR sample contains 2,000 undated records with unusually regular pricing and no documented source. Treat them as demonstration data. The model has no live market feed, and its sample errors cannot establish real-world appraisal accuracy.
 
+## Check the live app
+
+On GitHub, select **Actions → Check the live dashboard → Run workflow** to start a signed-out Chrome session. It checks that Paris opens first, switches to the India demo and returns to Paris. This checks the public deployment. Use the local tests below to check unpublished code.
+
 ## Run locally
 
 Use Python 3.12 and clone the default branch (`main`).
