@@ -88,12 +88,27 @@ class Valuation:
             or (limits[:, 1] < means).any()
         ):
             raise ValueError("Malformed model parameters")
+        report = obj["report"]
+        metrics = [
+            report[name]
+            for name in ("training", "test", "mae", "rmse", "r2", "p90_absolute_error")
+        ]
+        if (
+            not isinstance(report["cv_mae"], dict)
+            or report["selected"] != "Linear regression"
+            or report["selected"] not in report["cv_mae"]
+        ):
+            raise ValueError("Missing linear model evaluation")
+        for result in report["cv_mae"].values():
+            metrics.extend([result["mean"], result["std"]])
+        if not np.isfinite(metrics).all():
+            raise ValueError("Expected finite evaluation metrics")
         return cls(
             weights,
             float(obj["intercept"]),
             means,
             dict(zip(FEATURES, map(tuple, limits), strict=True)),
-            obj["report"],
+            report,
         )
 
     def _values(self, frame: pd.DataFrame) -> np.ndarray:

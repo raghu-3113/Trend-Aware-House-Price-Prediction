@@ -212,8 +212,12 @@ def compare(model, frame, adjustment):
     st.caption("Only the floor area changes. Both estimates include the sidebar adjustment.")
     low, high = map(int, model.bounds["area"])
     left, right = st.columns(2)
-    a = left.number_input("Area A (sq ft)", low, high, int(frame.area.iloc[0]))
-    b = right.number_input("Area B (sq ft)", low, high, 2000)
+    a = left.number_input(
+        "Area A (sq ft)", low, high, int(frame.area.iloc[0]), key="area_a", persist_state="page"
+    )
+    b = right.number_input(
+        "Area B (sq ft)", low, high, 2000, key="area_b", persist_state="page"
+    )
     areas = np.unique([a, b, *np.linspace(low, high, 65, dtype=int)])
     batch = frame.loc[frame.index.repeat(len(areas))].reset_index(drop=True).assign(area=areas)
     prices = model.predict(batch, adjustment)
@@ -221,7 +225,12 @@ def compare(model, frame, adjustment):
     pa, pb = series.set_index("Area").loc[[a, b], "Estimate"]
     tiles([("Area A", money(pa)), ("B minus A", money(pb - pa)), ("Area B", money(pb))])
     axis = st.segmented_control(
-        "Measure", ["Estimate", "Per sq ft"], default="Per sq ft", required=True
+        "Measure",
+        ["Estimate", "Per sq ft"],
+        default="Per sq ft",
+        required=True,
+        key="measure",
+        persist_state="page",
     )
     plot = alt.Chart(series).encode(
         x=alt.X("Area:Q", title="Area (sq ft)", scale=alt.Scale(zero=False)),
@@ -252,8 +261,10 @@ def growth_scenario(price):
         "The dataset has no sale dates. This is a compound-growth illustration based on your assumptions."
     )
     left, right = st.columns(2)
-    growth = left.slider("Annual change", -10, 15, 4, format="%d%%")
-    years = right.slider("Years ahead", 1, 10, 5)
+    growth = left.slider(
+        "Annual change", -10, 15, 4, format="%d%%", key="growth", persist_state="page"
+    )
+    years = right.slider("Years ahead", 1, 10, 5, key="years", persist_state="page")
     path = projection(price, growth, years)
     future = path.Value.iloc[-1]
     tiles(

@@ -40,7 +40,13 @@ def show_map(area: int, rooms: int, price: float) -> None:
         "Use a public area, never a home address. Search sends the place name to OpenStreetMap Nominatim and caches results for 24 hours. Your browser loads Esri imagery and map assets from third parties."
     )
     with st.form("geocode"):
-        query = st.text_input("Neighbourhood and city", "Madhapur, Hyderabad", max_chars=80)
+        query = st.text_input(
+            "Neighbourhood and city",
+            "Madhapur, Hyderabad",
+            max_chars=80,
+            key="neighbourhood",
+            persist_state="page",
+        )
         search = st.form_submit_button("Show satellite map", type="primary")
     if search:
         st.session_state.pop("point", None)
@@ -52,8 +58,10 @@ def show_map(area: int, rooms: int, price: float) -> None:
                 st.warning("No match found. Try including the city.")
             else:
                 st.session_state.point = point
-        except ValueError as error:
-            st.warning(str(error))
+        except ValueError:
+            st.warning(
+                "Enter a public neighbourhood and city using 3–80 letters, numbers or basic punctuation."
+            )
         except (GeopyError, OSError):
             logging.getLogger(__name__).warning("Neighbourhood search unavailable")
             st.warning("Search is unavailable right now. The valuation still works offline.")
@@ -68,7 +76,16 @@ def show_map(area: int, rooms: int, price: float) -> None:
             tiles="https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
             attr="Esri World Imagery | Geocoding © OpenStreetMap contributors",
         )
-        folium.Marker(point, popup=f"{area:,} sq ft · {rooms} BHK · ₹{price:,.0f}").add_to(view)
+        folium.CircleMarker(
+            point,
+            radius=10,
+            color="#ffffff",
+            weight=3,
+            fill=True,
+            fill_color="#0b7463",
+            fill_opacity=1,
+            popup=f"{area:,} sq ft · {rooms} BHK · ₹{price:,.0f}",
+        ).add_to(view)
         st_folium(view, height=400, use_container_width=True, returned_objects=[])
         st.caption(
             "Last search · © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) · Imagery by Esri"

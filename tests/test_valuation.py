@@ -92,7 +92,13 @@ def test_bad_dataset(tmp_path, bad):
 
 @pytest.mark.parametrize(
     "key,value",
-    [("dataset", "different"), ("version", 2), ("weights", [1]), ("features", FEATURES[::-1])],
+    [
+        ("dataset", "different"),
+        ("report", dict(json.loads(MODEL.read_text())["report"], r2=float("nan"))),
+        ("version", 2),
+        ("weights", [1]),
+        ("features", FEATURES[::-1]),
+    ],
 )
 def test_bad_artifact(tmp_path, key, value):
     artifact = json.loads(MODEL.read_text())

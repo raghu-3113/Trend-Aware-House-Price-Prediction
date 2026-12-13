@@ -52,3 +52,20 @@ def test_failed_lookup_and_recovery():
 def test_rupee_format():
     assert money(0) == "₹0"
     assert money(-12345678.1) == "−₹1,23,45,678"
+
+
+def test_comparison_and_growth_survive_navigation():
+    ui = app()
+    ui.session_state["view"] = "Compare"
+    ui.run()
+    ui.number_input(key="area_b").set_value(1750).run()
+    ui.session_state["view"] = "Growth"
+    ui.run()
+    ui.slider(key="growth").set_value(-5).run()
+    ui.session_state["view"] = "Compare"
+    ui.run()
+    assert ui.number_input(key="area_b").value == 1750
+    ui.session_state["view"] = "Growth"
+    ui.run()
+    assert ui.slider(key="growth").value == -5
+    assert not ui.exception
