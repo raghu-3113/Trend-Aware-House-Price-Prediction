@@ -13,3 +13,7 @@ __pycache__/
 .coverage
 reports/
 .DS_Store
+
+# Private transaction archives stay outside the project.
+*.csv.gz
+raw/
