@@ -1,12 +1,32 @@
 # Trend-Aware House Price Prediction
 
-**TrendHaus** is an interactive Streamlit project for exploring how a home's attributes affect its estimated price in Indian rupees. A buyer can compare floor plans, inspect a model's reasoning and test market assumptions without confusing those assumptions with observed sales.
+**TrendHaus** is a Streamlit house price explorer with two independent dashboards. Use the sidebar to switch between **Paris sales** (real transactions, EUR and m²) and **India demo** (an educational model, INR and sq ft). Each uses its own data, units and estimator.
+
+![Paris market dashboard with a district comparison and a calibrated range](docs/images/paris.png)
+
+## Paris sales · 2021–2025
+
+Explore **47,432 eligible apartment sales in all 20 Paris arrondissements**. Choose a district and built area for a historical estimate, compare quarterly medians with the city, and inspect a one-quarter-ahead forecasting backtest.
+
+| Evaluation on 2025 sales | Result |
+| --- | ---: |
+| Sales held out by date | 8,478 |
+| District and size model MAE | €75,513 |
+| MAE when the district was excluded from training | €88,638 |
+| Coverage of 90% target intervals | 89.6% |
+| Citywide quarterly forecast MAE, four quarters | €114/m² |
+
+The dashboard flags districts where coverage fell short and shows quarterly error drift. The market estimate uses a later refit through December 2025. Its future coverage is unknown. This is a historical snapshot.
+
+Source: [DGFiP / data.gouv.fr, Geo-DVF](https://www.data.gouv.fr/datasets/demandes-de-valeurs-foncieres-geolocalisees), files updated 18 May 2026, [Open Licence 2.0](https://www.etalab.gouv.fr/wp-content/uploads/2018/11/open-licence.pdf). Only aggregate statistics and model parameters are distributed. See [filters, privacy, validation, screenshots and reproduction instructions](docs/paris.md).
+
+## India demo · explainable estimates
 
 ![TrendHaus showing a two-bedroom estimate, adjustment and distribution of similar homes](docs/images/overview.png)
 
 > **Dataset scope**
 >
-> The repository contains 2,000 undated records with unusually regular pricing and no documented source. Treat them as demonstration data. The model has no live market feed, and its sample errors cannot establish real-world appraisal accuracy.
+> The original INR sample contains 2,000 undated records with unusually regular pricing and no documented source. Treat them as demonstration data. The model has no live market feed, and its sample errors cannot establish real-world appraisal accuracy.
 
 ## Run locally
 
@@ -23,7 +43,7 @@ python -m streamlit run app.py
 
 In Windows Command Prompt, use `.venv\Scripts\activate.bat` in place of the activation command. After installing dependencies, you can also double-click `run_app.bat`. Open the local URL printed by Streamlit. The fitted model is included. No training step, API key or environment variable is required.
 
-## Try a walkthrough
+## Try the India demo
 
 1. Start with the default **1,500 sq ft, two-bedroom** home. The model estimates **₹1,07,85,057**. The one-time **+5%** adjustment brings it to **₹1,13,24,310**. Setting the slider to zero isolates the model.
 2. **Overview** shows price per square foot and a sample distribution for homes with the same number of bedrooms and floor area within ±15%. The default filter matches 72 records. Other characteristics vary. This comparison cannot decide whether a listing is a bargain.
@@ -46,6 +66,9 @@ On phones, open the sidebar with the top-left chevron. The tab bar scrolls horiz
 
 ```mermaid
 flowchart LR
+    Archive[Paris Geo-DVF] --> Build[Filter deeds and evaluate by time and district]
+    Build --> Paris[Aggregate JSON in EUR]
+    Paris --> UI
     CSV[(housing.csv)] --> V[Validate and derive age]
     V --> T[Training folds and model selection]
     T --> E[Evaluate on held-out records]
@@ -61,6 +84,7 @@ flowchart LR
 | Path | Responsibility |
 | --- | --- |
 | `app.py`, `assets/`, `.streamlit/` | Responsive interface, locally drawn illustration, charts and theme |
+| `paris/`, `models/paris-v1.json` | Geo-DVF processing, valuation, temporal and geographic assessment and dashboard |
 | `valuation.py` | Data validation, feature order, inference, linear SHAP and growth calculations |
 | `train_model.py`, `models/linear-v1.json` | scikit-learn comparison, fitted parameters, bounds, data fingerprint and evaluation report |
 | `explainability/shap_analysis.py` | Offline verification with SHAP and Matplotlib |
@@ -69,7 +93,7 @@ flowchart LR
 
 The app caches data and model parameters, renders the active tab, and evaluates the price curve in one batch. The runtime reads a small JSON file. It never unpickles the former trained model or imports the training stack.
 
-## How the model was chosen
+## How the India demo model was chosen
 
 The input features are floor area, bedrooms, bathrooms, age, location score, amenities count, distance to the city centre and demand index. Age uses `2025 − year_built`, preserving the original snapshot convention across calendar years. Latitude and longitude are excluded. A search cannot supply a location score. The user chooses that score and the demand assumption.
 
@@ -112,7 +136,7 @@ Tests cover independent refitting, inference, input limits, schema drift, explan
 
 ## Deployment and privacy
 
-For Streamlit Community Cloud, select this repository, the branch containing this revision and `app.py` at the root. Choose Python 3.12 in advanced settings. Keep the root requirements file, CSV, JSON, assets and Streamlit configuration together. No secrets are needed. Check the default estimate, CSV download and optional map in the deployed app.
+For Streamlit Community Cloud, select this repository, the branch containing this revision and `app.py` at the root. Choose Python 3.12 in advanced settings. Keep the root requirements file, CSV, both JSON files, Python modules, assets and Streamlit configuration together. No secrets are needed. Check the default estimate, CSV download and optional map in the deployed app.
 
 For a self-hosted service, install the runtime dependencies and start `python -m streamlit run app.py --server.address 0.0.0.0 --server.port 8501 --server.headless true`. Use `/_stcore/health` for readiness. Configure TLS and access controls at the hosting layer.
 
@@ -120,6 +144,6 @@ The valuation runs locally without a network lookup. Use only public place names
 
 ## Next steps
 
-Obtain licensed, dated sales and document sampling and feature definitions. Evaluate on later transactions and unseen neighbourhoods, inspect errors by price band, then test interval calibration before advertising market accuracy. A first practical question is whether distance effects remain nonlinear on independent sales.
+For the INR dashboard, obtain licensed, dated sales and document sampling and feature definitions. Evaluate on later transactions and unseen neighbourhoods, inspect errors by price band, then test interval calibration before advertising market accuracy. A first practical question is whether distance effects remain nonlinear on independent sales.
 
-Created by [Raghu](https://github.com/raghu-3113). See the [technical review and interview guide](docs/engineering.md). The repository has no license file and the data's reuse terms are undocumented. Confirm rights before redistribution.
+Created by [Raghu](https://github.com/raghu-3113). See the [technical review and interview guide](docs/engineering.md). The repository has no license file and the original INR data's reuse terms are undocumented. Confirm rights before redistribution.

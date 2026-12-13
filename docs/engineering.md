@@ -58,3 +58,9 @@ Install the development requirements and follow the [README test commands](../RE
 - Switch views, return and confirm that comparison and growth values were preserved.
 - Search a public neighbourhood only when external requests are appropriate. Check that the satellite tiles load and the marker opens. Simulate failures with the mocked tests.
 - Keep credentials, derived plots, virtual environments and serialized Python objects out of commits.
+
+## Paris sales interview extension
+
+Switch to **Paris sales** and show the same floor area in two districts. Explain why the displayed estimate uses a different window from the 2025 holdout. A clean evaluation freezes the estimator before observing the test year. The later refit uses that year only after the evaluation.
+
+Show the 6th arrondissement in **Validation**. Its coverage was about 75% even though overall coverage was close to 90%. This illustrates the difference between marginal and local coverage. Explain why you would reserve new sales before changing the calibration scheme. Finish by comparing the quarterly forecast error in €/m² with the property-level error in euros. The units and prediction targets differ. See [Paris methods](paris.md).
