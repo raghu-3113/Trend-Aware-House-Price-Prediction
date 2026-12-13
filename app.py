@@ -341,7 +341,7 @@ def main():
         workspace = st.segmented_control(
             "Dashboard",
             ["India demo", "Paris sales"],
-            default="India demo",
+            default="Paris sales",
             required=True,
             key="dashboard",
             width="stretch",
