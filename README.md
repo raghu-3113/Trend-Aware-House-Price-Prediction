@@ -4,12 +4,13 @@
 
 ![TrendHaus showing a two-bedroom estimate, adjustment and distribution of similar homes](docs/images/overview.png)
 
-> **Dataset scope**  
+> **Dataset scope**
+>
 > The repository contains 2,000 undated records with unusually regular pricing and no documented source. Treat them as demonstration data. The model has no live market feed, and its sample errors cannot establish real-world appraisal accuracy.
 
 ## Run locally
 
-Use Python 3.12. For this revision, clone the improvement branch.
+Use Python 3.12. The command below selects the improvement branch. Once it has been merged, omit `--branch improve/valuation-workbench` to use the default branch.
 
 ```bash
 git clone --branch improve/valuation-workbench https://github.com/raghu-3113/Trend-Aware-House-Price-Prediction.git
