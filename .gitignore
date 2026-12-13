@@ -1,0 +1,15 @@
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.pkl
+*.joblib
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+.pytest_cache/
+.ruff_cache/
+.coverage
+reports/
+.DS_Store

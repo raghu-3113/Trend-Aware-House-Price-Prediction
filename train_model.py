@@ -1,40 +1,77 @@
-import pandas as pd
-import joblib
-from sklearn.model_selection import train_test_split
+"""Benchmark regressors and export a transparent, versioned linear estimator."""
+
+import json
+
+import numpy as np
+import sklearn
+from sklearn.dummy import DummyRegressor
 from sklearn.ensemble import RandomForestRegressor
-from sklearn.metrics import r2_score
+from sklearn.linear_model import LinearRegression
+from sklearn.metrics import mean_absolute_error, r2_score, root_mean_squared_error
+from sklearn.model_selection import KFold, cross_val_score, train_test_split
 
-data = pd.read_csv("data/housing.csv")
+from valuation import DATA, FEATURES, MODEL, REFERENCE_YEAR, fingerprint, load_data
 
-data["house_age"] = 2025 - data["year_built"]
+SEED = 42
 
-FEATURES = [
-    "area",
-    "bedrooms",
-    "bathrooms",
-    "house_age",
-    "location_score",
-    "amenities_count",
-    "distance_city_center",
-    "demand_index"
-]
 
-X = data[FEATURES]
-y = data["price"]
+def split_data():
+    data = load_data()
+    return train_test_split(data[FEATURES], data.price, test_size=0.2, random_state=SEED)
 
-X_train, X_test, y_train, y_test = train_test_split(
-    X, y, test_size=0.2, random_state=42
-)
 
-model = RandomForestRegressor(
-    n_estimators=300,
-    random_state=42
-)
+def train() -> dict:
+    x_train, x_test, y_train, y_test = split_data()
+    candidates = {
+        "Median": DummyRegressor(strategy="median"),
+        "Random forest": RandomForestRegressor(n_estimators=300, random_state=SEED),
+        "Linear regression": LinearRegression(),
+    }
+    folds = KFold(5, shuffle=True, random_state=SEED)
+    scores = {}
+    for name, candidate in candidates.items():
+        errors = -cross_val_score(
+            candidate, x_train, y_train, cv=folds, scoring="neg_mean_absolute_error"
+        )
+        scores[name] = {"mean": float(errors.mean()), "std": float(errors.std())}
 
-model.fit(X_train, y_train)
+    winner = min(scores, key=lambda name: scores[name]["mean"])
+    model = candidates[winner]
+    if not isinstance(model, LinearRegression):
+        raise RuntimeError(
+            f"{winner} won. Review model format and explanation before publishing."
+        )
+    model.fit(x_train, y_train)
+    predicted = model.predict(x_test)
+    report = {
+        "training": len(x_train),
+        "test": len(x_test),
+        "cv_mae": scores,
+        "selected": winner,
+        "mae": mean_absolute_error(y_test, predicted),
+        "rmse": root_mean_squared_error(y_test, predicted),
+        "r2": r2_score(y_test, predicted),
+        "p90_absolute_error": float(np.quantile(abs(y_test - predicted), 0.9)),
+    }
+    return {
+        "version": 1,
+        "sklearn": sklearn.__version__,
+        "seed": SEED,
+        "year": REFERENCE_YEAR,
+        "dataset": fingerprint(DATA),
+        "features": FEATURES,
+        "means": x_train.mean().tolist(),
+        "bounds": x_train.agg(["min", "max"]).T.values.tolist(),
+        "weights": model.coef_.tolist(),
+        "intercept": float(model.intercept_),
+        "report": report,
+    }
 
-y_pred = model.predict(X_test)
-print("R2 Score:", round(r2_score(y_test, y_pred), 3))
 
-joblib.dump(model, "models/model.pkl")
-print("Model saved successfully")
+if __name__ == "__main__":
+    artifact = train()
+    MODEL.parent.mkdir(exist_ok=True)
+    temp = MODEL.with_suffix(".tmp")
+    temp.write_text(json.dumps(artifact, indent=2, allow_nan=False) + "\n", encoding="utf-8")
+    temp.replace(MODEL)
+    print(json.dumps(artifact["report"], indent=2))

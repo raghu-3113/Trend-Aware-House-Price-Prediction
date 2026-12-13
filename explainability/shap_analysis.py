@@ -1,55 +1,42 @@
+"""Generate global and individual SHAP plots with the deployed parameters."""
+
+import sys
+from pathlib import Path
+
+import matplotlib
+import numpy as np
 import shap
-import joblib
-import pandas as pd
-import matplotlib.pyplot as plt
-import os
 
-# -----------------------------
-# Correct absolute path handling
-# -----------------------------
-BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-MODEL_PATH = os.path.join(BASE_DIR, "models", "model.pkl")
-DATA_PATH = os.path.join(BASE_DIR, "data", "housing.csv")
+if __package__ in {None, ""}:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-# -----------------------------
-# Load trained model
-# -----------------------------
-model = joblib.load(MODEL_PATH)
+from train_model import split_data
+from valuation import ROOT, Valuation
 
-# -----------------------------
-# Load dataset
-# -----------------------------
-data = pd.read_csv(DATA_PATH)
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt  # noqa: E402
 
-# Feature engineering (same as training)
-data["house_age"] = 2025 - data["year_built"]
 
-FEATURES = ["area", "bedrooms", "bathrooms", "house_age"]
-X = data[FEATURES]
+def main() -> None:
+    model = Valuation.read()
+    train, test, _, _ = split_data()
+    background = shap.maskers.Independent(train, max_samples=len(train))
+    explainer = shap.LinearExplainer((model.coefficients, model.intercept), background)
+    explanations = explainer(test)
+    baseline, values = model.explain(test)
+    np.testing.assert_allclose(explanations.values, values, atol=1e-6)
+    np.testing.assert_allclose(explanations.base_values, baseline)
+    target = ROOT / "reports"
+    target.mkdir(exist_ok=True)
+    for name, plot, rows in [
+        ("summary", shap.plots.beeswarm, explanations),
+        ("example", shap.plots.waterfall, explanations[0]),
+    ]:
+        plot(rows, show=False)
+        plt.savefig(target / f"{name}.png", bbox_inches="tight")
+        plt.close()
+    print(f"SHAP parity verified on {len(test)} records. Charts saved to {target}")
 
-# -----------------------------
-# SHAP Explainer
-# -----------------------------
-explainer = shap.TreeExplainer(model)
-shap_values = explainer.shap_values(X)
 
-# -----------------------------
-# Global Feature Importance
-# -----------------------------
-print("Showing SHAP summary plot...")
-shap.summary_plot(shap_values, X)
-
-# -----------------------------
-# Individual Prediction Explanation
-# -----------------------------
-sample = X.iloc[[0]]
-
-print("Showing SHAP explanation for one sample prediction...")
-shap.force_plot(
-    explainer.expected_value,
-    explainer.shap_values(sample),
-    sample,
-    matplotlib=True
-)
-
-plt.show()
+if __name__ == "__main__":
+    main()
