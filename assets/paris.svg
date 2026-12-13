@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 220" fill="#326e62">
+<defs>
+ <pattern id="windows" width="16" height="19" patternUnits="userSpaceOnUse"><rect width="16" height="19" fill="#e5d9bc"/><path d="M4 5h6v10H4z" fill="#416358"/><path d="M2 15h10" stroke="#b89a78" stroke-width="2"/></pattern>
+ <g id="house"><path d="M0 0h72v89H0z" fill="url(#windows)"/><path d="M-4 0l11-22h57L76 0" fill="#163a36"/><path d="M0 0h72M0 43h72" stroke="#ba9b79" stroke-width="3"/><path d="M12-20v-11h6v11M50-18v-12h6v12" fill="#d38d62"/></g>
+</defs>
+<circle cx="292" cy="99" r="74" fill="#efb864"/>
+<path d="M11 220V181H40V167H100V135h33v24h39v-18h82v14h42v-10h52v-34h52v29h60v80"/>
+<g stroke="#173a36" stroke-linejoin="round" fill="none">
+<path d="M227 42Q226 134 170 209H192Q232 141 233 42M241 42Q242 134 298 209H276Q236 141 235 42" fill="#173a36" stroke-width="4"/>
+<path d="M234 43V9" stroke-width="3"/><path d="M225 41h18M216 117h36M199 158h70M185 194Q234 136 283 194" stroke-width="8"/>
+<path d="M230 86l19 29m-10-29-20 29m0 7 41 32m-11-32-41 32" stroke-width="3"/>
+</g>
+<path d="M78 81q8-4 14 3 5-9 14-7m13-19q6-4 12 2 4-6 12-5m214-15q8-5 16 2 6-8 15-6" stroke="#d8e9d4" stroke-width="2" fill="none"/>
+<use href="#house" x="96" y="165"/><use href="#house" x="34" y="185"/>
+<use href="#house" x="298" y="153"/><use href="#house" x="369" y="127"/><use href="#house" x="426" y="164"/>
+<path d="M0 212q20-28 44-9 8-32 30-18 16-14 26 8 21-7 33 12h158q6-20 28-12 13-22 28-17 27-29 44 13 38-9 69 2v29H0" fill="#18443e"/>
+<path d="M0 212h460" stroke="#78b6a1" stroke-width="2"/>
+</svg>

@@ -37,10 +37,13 @@ def svg_image(source: str) -> str:
     return f'<img alt="" src="data:image/svg+xml;base64,{encoded}">'
 
 
-def property_inputs(model: Valuation) -> tuple[pd.DataFrame, int]:
+def brand():
     logo = svg_image("""<svg xmlns="http://www.w3.org/2000/svg" width="35" height="35" viewBox="0 0 36 36" fill="none">
     <rect width="36" height="36" rx="10" fill="#10483f"/><path d="M7 26V16L18 7l11 9v10M13 26v-5m5 5v-9m5 9V14" stroke="#e2efcf" stroke-width="2.5" stroke-linejoin="round"/></svg>""")
     st.html(f'<div class="brand">{logo}TrendHaus</div>')
+
+
+def property_inputs(model: Valuation) -> tuple[pd.DataFrame, int]:
     st.html('<div class="kicker">Property details</div>')
 
     def number(key: str, label: str, default: int, help_text=None):
@@ -333,6 +336,21 @@ def main():
         initial_sidebar_state="auto",
     )
     st.html(ASSETS / "style.css")
+    with st.sidebar:
+        brand()
+        workspace = st.segmented_control(
+            "Dashboard",
+            ["India demo", "Paris sales"],
+            default="India demo",
+            required=True,
+            key="dashboard",
+            width="stretch",
+        )
+    if workspace == "Paris sales":
+        from paris.dashboard import show
+
+        show()
+        return
     try:
         model, data, image = resources()
     except (OSError, ValueError, KeyError, TypeError):
