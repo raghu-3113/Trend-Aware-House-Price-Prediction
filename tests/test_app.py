@@ -9,13 +9,14 @@ from location import clean_query
 from valuation import ROOT
 
 
-def app():
-    return AppTest.from_file(str(ROOT / "app.py"), default_timeout=30).run()
+def india_demo():
+    ui = AppTest.from_file(str(ROOT / "app.py"), default_timeout=30).run()
+    return ui.segmented_control(key="dashboard").set_value("India demo").run()
 
 
 def test_ui_updates_and_views():
     with patch("location.lookup") as search:
-        ui = app()
+        ui = india_demo()
         assert not ui.exception
         hero = next(el for el in ui.html if 'class="hero"' in el.proto.body)
         ui.number_input(key="area").set_value(1750).run()
@@ -35,7 +36,7 @@ def test_invalid_map_query(query):
 
 
 def test_failed_lookup_and_recovery():
-    ui = app()
+    ui = india_demo()
     ui.session_state["view"] = "Map"
     ui.run()
     with patch("location.lookup", side_effect=[GeocoderTimedOut(), None, (0.0, 0.0)]) as search:
@@ -55,7 +56,7 @@ def test_rupee_format():
 
 
 def test_comparison_and_growth_survive_navigation():
-    ui = app()
+    ui = india_demo()
     ui.session_state["view"] = "Compare"
     ui.run()
     ui.number_input(key="area_b").set_value(1750).run()

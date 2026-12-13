@@ -105,9 +105,9 @@ def test_paris_snapshot_consistency():
         estimate(report, 1, 151)
 
 
-def test_switch_dashboard_and_update_district():
+def test_default_paris_dashboard_and_market_switching():
     ui = AppTest.from_file(str(ROOT / "app.py"), default_timeout=30).run()
-    ui.segmented_control(key="dashboard").set_value("Paris sales").run()
+    assert ui.segmented_control(key="dashboard").value == "Paris sales"
     assert not ui.exception and not ui.download_button
     assert "€" in ui.metric[0].value
     old = ui.metric[0].value
@@ -120,3 +120,5 @@ def test_switch_dashboard_and_update_district():
         assert not ui.exception and ui.subheader
     ui.segmented_control(key="dashboard").set_value("India demo").run()
     assert ui.download_button and not ui.exception
+    ui.segmented_control(key="dashboard").set_value("Paris sales").run()
+    assert not ui.exception and not ui.download_button

@@ -2,7 +2,7 @@
 
 **[Open the live TrendHaus app on Streamlit](https://trendhaus.streamlit.app/)**
 
-**TrendHaus** is a Streamlit house price explorer with two independent dashboards. Use the sidebar to switch between **Paris sales** (real transactions, EUR and m²) and **India demo** (an educational model, INR and sq ft). Each uses its own data, units and estimator.
+**TrendHaus** is a Streamlit house price explorer with two independent dashboards. It opens on **Paris sales** (real transactions, EUR and m²). Choose **India demo** in the sidebar for the educational model in INR and sq ft. Each uses its own data, units and estimator.
 
 ![Paris market dashboard with a district comparison and a calibrated range](docs/images/paris.png)
 
